@@ -2,6 +2,43 @@
 
 Classificação de transações como legítimas (0) ou fraudulentas (1), com Regressão Logística, Random Forest e XGBoost, além de análise das variáveis mais importantes.
 
+Resumo do projeto
+O problema
+
+O objetivo é identificar fraudes em transações de cartão de crédito. Só 0,17% das transações são fraudes, então a acurácia engana: um modelo que classificasse tudo como legítimo acertaria 99,83% e não detectaria nenhuma fraude. Por isso a avaliação usa a classe de fraude:
+
+Recall: quantas das fraudes reais foram detectadas.
+Precisão: quantos dos alertas eram mesmo fraude.
+F1: equilíbrio entre os dois.
+
+A curva Precision-Recall é mais informativa que a ROC neste caso, pois não é influenciada pelo grande volume de transações legítimas corretamente classificadas.
+
+Preparação dos dados
+Criação de Amount_log com np.log1p, para reduzir a assimetria dos valores.
+Divisão em 70% treino e 30% teste com stratify, mantendo a proporção de fraudes.
+Padronização com StandardScaler, ajustado apenas no treino.
+Comparação dos modelos (classe fraude, corte 0,5)
+Modelo	Precision	Recall	F1
+Regressão Logística (baseline)	0,86	0,61	0,72
+Random Forest (class_weight="balanced")	0,84	0,76	0,79
+XGBoost (scale_pos_weight=10)	0,94	0,78	0,85
+
+O XGBoost foi o melhor nas três métricas.
+
+Limiar de decisão e SHAP
+
+Na Regressão Logística, o limiar foi reduzido de 0,5 para 0,3. O recall subiu de 0,61 para 0,66 e a precisão caiu de 0,86 para 0,79, com F1 igual (0,72). A troca vale a pena quando deixar passar uma fraude custa mais que investigar um alarme falso. O limiar foi avaliado no próprio teste; o ideal seria escolhê-lo em um conjunto de validação.
+
+No SHAP do XGBoost (100 primeiras transações do teste), as variáveis de maior peso foram V4 (1,60) e V14 (1,43), seguidas de V12 (0,52) e V10 (0,40). Como V1 a V28 são anonimizadas, não é possível dizer o que representam.
+
+Correções e acréscimos em relação à primeira versão do notebook:
+
+O limiar passou a ser aplicado às probabilidades (antes era aplicado às classes e não tinha efeito).
+A Regressão Logística principal passou a usar dados padronizados.
+A padronização de Amount passou a ser ajustada só no treino.
+O melhor modelo do GridSearchCV passou a ser avaliado no teste (recall 0,72, abaixo do XGBoost com peso na fraude).
+Foram incluídas a comparação das curvas Precision-Recall e a explicação SHAP de uma fraude individual.
+
 ## Dados
 
 - Fonte: https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv
