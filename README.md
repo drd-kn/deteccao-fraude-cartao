@@ -2,8 +2,6 @@
 
 Classificação de transações como legítimas (0) ou fraudulentas (1), com Regressão Logística, Random Forest e XGBoost, além de análise das variáveis mais importantes.
 
-> 📸 = célula para tirar print. A numeração segue a ordem das células no notebook corrigido.
-
 ## Dados
 
 - Fonte: https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv
@@ -14,11 +12,11 @@ Classificação de transações como legítimas (0) ou fraudulentas (1), com Reg
 
 📸 **Célula 1**: carregamento e primeiras linhas
 
-![Primeiras linhas](imagens/print_celula01.png)
+![Primeiras linhas](github-screenshots/print_celula01.png)
 
 📸 **Célula 2**: proporção das classes
 
-![Proporção das classes](imagens/print_celula02.png)
+![Proporção das classes](github-screenshots/print_celula02.png)
 
 ## Pré-processamento (células 3 a 5)
 
@@ -44,45 +42,45 @@ Classificação de transações como legítimas (0) ou fraudulentas (1), com Reg
 
 📸 **Célula 7**: Regressão Logística
 
-![Relatório da Regressão Logística](imagens/print_celula07.png)
+![Relatório da Regressão Logística](github-screenshots/print_celula07.png)
 
 📸 **Célula 10**: Random Forest
 
-![Relatório do Random Forest](imagens/print_celula10.png)
+![Relatório do Random Forest](github-screenshots/print_celula10.png)
 
 📸 **Célula 12**: Regressão Logística com corte 0,3
 
-![Relatório com corte 0,3](imagens/print_celula12.png)
+![Relatório com corte 0,3](github-screenshots/print_celula12.png)
 
 📸 **Célula 14**: XGBoost
 
-![Relatório do XGBoost](imagens/print_celula14.png)
+![Relatório do XGBoost](github-screenshots/print_celula14.png)
 
 ## Curvas e importância das variáveis
 
 📸 **Célula 8**: curva ROC
 
-![Curva ROC](imagens/print_celula08.png)
+![Curva ROC](github-screenshots/print_celula08.png)
 
 📸 **Célula 9**: curva Precision-Recall
 
-![Curva Precision-Recall](imagens/print_celula09.png)
+![Curva Precision-Recall](github-screenshots/print_celula09.png)
 
 📸 **Célula 15**: importância das variáveis (XGBoost)
 
-![Importância](imagens/print_celula15.png)
+![Importância](github-screenshots/print_celula15.png)
 
 📸 **Célula 17**: SHAP
 
-![SHAP](imagens/print_celula17.png)
+![SHAP](github-screenshots/print_celula17.png)
 
 📸 **Célula 20**: curva Precision-Recall dos três modelos
 
-![Comparação](imagens/print_celula20.png)
+![Comparação](github-screenshots/print_celula20.png)
 
 📸 **Célula 21**: SHAP de uma fraude detectada
 
-![SHAP de uma decisão](imagens/print_celula21.png)
+![SHAP de uma decisão](github-screenshots/print_celula21.png)
 
 ## Busca de hiperparâmetros
 
@@ -91,15 +89,15 @@ Classificação de transações como legítimas (0) ou fraudulentas (1), com Reg
 
 📸 **Célula 16**: melhores parâmetros
 
-![GridSearch](imagens/print_celula16.png)
+![GridSearch](github-screenshots/print_celula16.png)
 
 📸 **Célula 18**: melhor modelo avaliado no teste
 
-![GridSearch no teste](imagens/print_celula18.png)
+![GridSearch no teste](github-screenshots/print_celula18.png)
 
 📸 **Célula 19**: resumo dos resultados
 
-![Resumo](imagens/print_celula19.png)
+![Resumo](github-screenshots/print_celula19.png)
 
 ## Como executar
 
