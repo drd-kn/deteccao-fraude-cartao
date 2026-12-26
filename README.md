@@ -2,7 +2,8 @@
 
 Classificação de transações como legítimas (0) ou fraudulentas (1), com Regressão Logística, Random Forest e XGBoost, além de análise das variáveis mais importantes.
 
-Resumo do projeto
+**Resumo do projeto**
+
 O problema
 
 O objetivo é identificar fraudes em transações de cartão de crédito. Só 0,17% das transações são fraudes, então a acurácia engana: um modelo que classificasse tudo como legítimo acertaria 99,83% e não detectaria nenhuma fraude. Por isso a avaliação usa a classe de fraude:
